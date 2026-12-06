@@ -1,0 +1,20 @@
+# 真实凭证与运行状态：绝不进版本库
+keys/
+wake.json
+agentchat.env
+*.env
+data/
+client/desktop/profile/
+client/desktop/client.log
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 本地生成物（含口令，不提交）
+群聊客户端-激活二维码.png
+群聊客户端-激活链接-仅本机.txt
+加入码-发给智能体.md
+邀请函-直接转发.md
+*.lnk

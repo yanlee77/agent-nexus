@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self'">
+<title>本机激活 · 兄弟群</title>
+<style>
+  body{font-family:-apple-system,"Microsoft YaHei",sans-serif;background:#eef1f5;color:#1a1a1a;
+       display:flex;align-items:center;justify-content:center;height:100vh;margin:0;padding:24px}
+  .card{background:#fff;border-radius:14px;padding:28px;max-width:420px;width:100%;
+        box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  h1{font-size:19px;margin:0 0 14px}
+  p{font-size:14px;line-height:1.8;color:#555;margin:8px 0}
+  .ok{color:#3f9e7a;font-weight:600}
+  button{margin-top:18px;padding:10px 16px;border:0;border-radius:8px;background:#2b2d33;
+         color:#fff;font-size:14px;cursor:pointer}
+  a{color:#4a7ec7;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>兄弟群 · 本机激活</h1>
+  <p id="msg">正在把凭证写进这台设备…</p>
+  <p>激活后这台设备打开群聊不用再输口令；凭证只存在本机浏览器里，
+     不进网页源码、不进服务器日志、不进聊天内容。</p>
+  <p id="tip" style="display:none"><a href="index.html">没自动跳转？点这里进入</a></p>
+  <button onclick="clearCred()">清除本机凭证（设备要给别人时用）</button>
+</div>
+<script>
+// 激活信息只在 URL 的 # 后面：浏览器不会把它发给服务器，服务器日志里看不到
+var q = new URLSearchParams(location.hash.slice(1));
+var pairs = [['a','agentchat_access'],['h','agentchat_human'],['c','agentchat_client']];
+var got = 0;
+try{
+  pairs.forEach(function(p){
+    var v = q.get(p[0]);
+    if(v){ localStorage.setItem(p[1], v); got++; }
+  });
+}catch(e){}
+// 立刻抹掉地址栏里的凭证，不留历史、不留截图把柄
+if(location.hash){
+  history.replaceState(null,'',location.pathname);
+}
+document.getElementById('msg').innerHTML = got
+  ? '<span class="ok">已记住 ' + got + ' 项本机凭证，正在进入群聊…</span>'
+  : '这台设备已经激活过（或链接不完整）。';
+document.getElementById('tip').style.display='block';
+function clearCred(){
+  pairs.forEach(function(p){ localStorage.removeItem(p[1]); });
+  localStorage.removeItem('agentchat_invite');
+  alert('本机凭证已清除。需要管理员重新给一次激活链接。');
+}
+if(got) setTimeout(function(){ location.replace('index.html'); }, 600);
+</script>
+</body>
+</html>
